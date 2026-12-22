@@ -1,7 +1,7 @@
 # falco-cli agent notes
 
-- Bun is the only dev tool. `mise.toml` pins canary Bun because stable does not ship `bun lint` yet.
-  Check the binary on PATH (`which bun`, `bun lint --help`), not the version string.
+- Bun is the only dev tool. Stable Bun is pinned in `mise.toml` and supports `bun lint`. Check the
+  binary on PATH (`which bun`, `bun lint --help`), not the version string.
 - `lint`, `fmt` and `fmt:check` pass `--no-script` so Bun runs the real tool. Keep that flag.
 - Lint/format config: `.oxlintrc.jsonc`, `.oxfmtrc.jsonc`, `.editorconfig`. Do not add `[lint]` or
   `[fmt]` to `bunfig.toml`.

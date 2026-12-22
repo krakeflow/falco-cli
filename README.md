@@ -40,9 +40,8 @@ Point at prod instead of dev with `--base-url https://app.kevinkraemer.com`.
 
 ## Develop
 
-Requires [Bun](https://bun.com) canary (pinned in `mise.toml`) and Node 26 or later for the
-JavaScript fallback path. Stable Bun 1.4.4 has `bun fmt` but not `bun lint`; a `lint` script on
-stable recurses forever. Type stripping runs the TypeScript entry directly.
+Requires [Bun](https://bun.com) (stable, pinned in `mise.toml`) and Node 26 or later for the
+JavaScript fallback path. Type stripping runs the TypeScript entry directly.
 
 ```sh
 mise install
@@ -65,9 +64,8 @@ writes only the JavaScript fallback.
 
 ### Experimental Bun AOT binary
 
-Optional and host-only. The default binary build is plain `--compile`, which cross-compiles on
-stable and canary Bun. [Bun AOT](https://bun.com/docs/compiler/aot) is experimental and does not
-cross-compile.
+Optional and host-only. The default binary build is plain `--compile`, which cross-compiles.
+[Bun AOT](https://bun.com/docs/compiler/aot) is experimental and does not cross-compile.
 
 ```sh
 bun run compile:aot   # writes dist/falco (gitignored)
