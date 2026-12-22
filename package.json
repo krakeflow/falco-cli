@@ -1,36 +1,36 @@
 {
-    "name": "endeavour-cli",
+    "name": "falco-cli",
     "version": "0.1.0",
-    "description": "Script the Endeavour public docs API without hand-built integrations.",
-    "homepage": "https://github.com/krakeflow/endeavour-cli#readme",
+    "description": "Script the Falco public docs API without hand-built integrations.",
+    "homepage": "https://github.com/krakeflow/falco-cli#readme",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/krakeflow/endeavour-cli.git"
+        "url": "git+https://github.com/krakeflow/falco-cli.git"
     },
     "bin": {
-        "endeavour": "./bin/endeavour.cjs"
+        "falco": "./bin/falco.cjs"
     },
     "files": [
         "bin",
-        "dist/endeavour.js",
+        "dist/falco.js",
         "README.md",
         "LICENSE"
     ],
     "type": "module",
     "scripts": {
         "build": "bun run script/build.ts",
-        "build:js": "tsc -p tsconfig.json && chmod +x dist/endeavour.js",
+        "build:js": "tsc -p tsconfig.json && chmod +x dist/falco.js",
         "build:single": "bun run script/build.ts --single",
         "check": "bun run fmt:check && bun run lint && bun run typecheck && bun run smoke",
         "check:signoff": "sh script/signoff.sh",
-        "compile:aot": "bun build --compile --aot --trim --outfile dist/endeavour ./bin/endeavour.ts",
+        "compile:aot": "bun build --compile --aot --trim --outfile dist/falco ./bin/falco.ts",
         "fmt": "bun fmt --no-script",
         "fmt:check": "bun fmt --check --no-script",
         "lint": "bun lint --no-script",
         "prepare": "lefthook install || true",
         "prepublishOnly": "bun run build:js",
-        "smoke": "bun ./bin/endeavour.ts docs list",
+        "smoke": "bun ./bin/falco.ts docs list",
         "typecheck": "tsc -p tsconfig.json --noEmit"
     },
     "dependencies": {

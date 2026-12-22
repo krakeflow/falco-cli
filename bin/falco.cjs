@@ -38,8 +38,8 @@ function run(command, commandArgs) {
 
 const platform = { darwin: "darwin", linux: "linux", win32: "windows" }[os.platform()] || os.platform()
 const arch = { x64: "x64", arm64: "arm64" }[os.arch()] || os.arch()
-const binaryName = platform === "windows" ? "endeavour.exe" : "endeavour"
-const base = `endeavour-cli-${platform}-${arch}`
+const binaryName = platform === "windows" ? "falco.exe" : "falco"
+const base = `falco-cli-${platform}-${arch}`
 
 function supportsAvx2() {
     if (arch !== "x64") return false
@@ -106,11 +106,11 @@ function binaryFromDist(name) {
 }
 
 function jsFallback() {
-    const candidate = path.join(__dirname, "..", "dist", "endeavour.js")
+    const candidate = path.join(__dirname, "..", "dist", "falco.js")
     return fs.existsSync(candidate) ? candidate : null
 }
 
-const envPath = process.env.ENDEAVOUR_BIN_PATH
+const envPath = process.env.FALCO_BIN_PATH
 if (envPath) {
     run(envPath, args)
 } else {
@@ -125,7 +125,7 @@ if (envPath) {
         const js = jsFallback()
         if (!js) {
             console.error(
-                "endeavour-cli: no platform binary or dist/endeavour.js found. Run `bun run build:js` or install a platform package.",
+                "falco-cli: no platform binary or dist/falco.js found. Run `bun run build:js` or install a platform package.",
             )
             process.exit(1)
         }

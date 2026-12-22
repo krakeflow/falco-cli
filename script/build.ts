@@ -53,17 +53,17 @@ await mkdir(outdir, { recursive: true })
 
 // JS fallback for the Node launcher when platform packages are not installed.
 await $`bunx tsc -p tsconfig.json`
-await $`chmod +x dist/endeavour.js`
+await $`chmod +x dist/falco.js`
 
 for (const item of targets) {
     const name = packageName(item)
     const bunTarget = compileTarget(item)
     const binDir = path.join(outdir, name, "bin")
     await mkdir(binDir, { recursive: true })
-    const outfile = path.join(binDir, "endeavour")
+    const outfile = path.join(binDir, "falco")
     console.log(`building ${name} (${bunTarget})`)
     const result = await Bun.build({
-        entrypoints: ["./bin/endeavour.ts"],
+        entrypoints: ["./bin/falco.ts"],
         compile: {
             target: bunTarget as Bun.Build.CompileTarget,
             outfile,
@@ -83,11 +83,11 @@ for (const item of targets) {
             {
                 name,
                 version: pkg.version,
-                description: `endeavour-cli binary for ${name.replace(/^endeavour-cli-/, "")}`,
+                description: `falco-cli binary for ${name.replace(/^falco-cli-/, "")}`,
                 license: pkg.license,
                 preferUnplugged: true,
                 bin: {
-                    endeavour: item.os === "win32" ? "./bin/endeavour.exe" : "./bin/endeavour",
+                    falco: item.os === "win32" ? "./bin/falco.exe" : "./bin/falco",
                 },
                 ...platformFields(item),
             },
@@ -99,7 +99,7 @@ for (const item of targets) {
 
 function packageName(item: Target) {
     return [
-        "endeavour-cli",
+        "falco-cli",
         item.os === "win32" ? "windows" : item.os,
         item.arch,
         item.avx2 === false ? "baseline" : undefined,

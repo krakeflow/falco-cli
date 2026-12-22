@@ -3,7 +3,7 @@
     "ignorePatterns": [
         "dist/",
         // Node launcher is hand-written CommonJS, not Effect domain.
-        "bin/endeavour.cjs",
+        "bin/falco.cjs",
         // Cross-compile shell script (Bun.$ / process.exit), not Effect domain.
         // Mirrors harbor ignoring scripts/*.mjs.
         "script/build.ts"
