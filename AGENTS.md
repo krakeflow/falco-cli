@@ -1,4 +1,4 @@
-# endeavour-cli agent notes
+# falco-cli agent notes
 
 - Bun is the only dev tool. `mise.toml` pins canary Bun because stable does not ship `bun lint` yet.
   Check the binary on PATH (`which bun`, `bun lint --help`), not the version string.
