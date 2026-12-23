@@ -1,5 +1,7 @@
 # falco-cli agent notes
 
+- Stage: MVP / R&D. Production does not matter yet — do not spend effort on production safety or
+  backwards compatibility.
 - Bun is the only dev tool. Stable Bun is pinned in `mise.toml` and supports `bun lint`. Check the
   binary on PATH (`which bun`, `bun lint --help`), not the version string.
 - `lint`, `fmt` and `fmt:check` pass `--no-script` so Bun runs the real tool. Keep that flag.
